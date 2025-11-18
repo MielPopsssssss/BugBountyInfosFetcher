@@ -4,6 +4,7 @@ import logging
 from typing import Dict, Any, Optional
 from anthropic import Anthropic
 from openai import OpenAI
+import google.generativeai as genai
 from config import settings
 from ai.prompts import EXTRACTION_SYSTEM_PROMPT, EXTRACTION_USER_PROMPT
 
@@ -26,6 +27,11 @@ class LLMClient:
             if not settings.openai_api_key:
                 raise ValueError("OPENAI_API_KEY is required when using OpenAI provider")
             self.client = OpenAI(api_key=settings.openai_api_key)
+        elif self.provider == "gemini":
+            if not settings.google_api_key:
+                raise ValueError("GOOGLE_API_KEY is required when using Gemini provider")
+            genai.configure(api_key=settings.google_api_key)
+            self.client = genai.GenerativeModel(self.model)
         else:
             raise ValueError(f"Unsupported AI provider: {self.provider}")
 
@@ -64,6 +70,8 @@ class LLMClient:
                 response = self._extract_with_anthropic(user_prompt)
             elif self.provider == "openai":
                 response = self._extract_with_openai(user_prompt)
+            elif self.provider == "gemini":
+                response = self._extract_with_gemini(user_prompt)
             else:
                 raise ValueError(f"Unsupported provider: {self.provider}")
 
@@ -112,6 +120,30 @@ class LLMClient:
 
         response_text = response.choices[0].message.content
         logger.debug(f"Received response from OpenAI ({len(response_text)} chars)")
+        return response_text
+
+    def _extract_with_gemini(self, user_prompt: str) -> str:
+        """Extract using Google's Gemini API."""
+        logger.debug("Calling Gemini API...")
+
+        # Combine system and user prompts for Gemini
+        full_prompt = f"{EXTRACTION_SYSTEM_PROMPT}\n\n{user_prompt}"
+
+        # Configure generation settings
+        generation_config = {
+            "temperature": 0.1,
+            "top_p": 0.95,
+            "top_k": 40,
+            "max_output_tokens": 4096,
+        }
+
+        response = self.client.generate_content(
+            full_prompt,
+            generation_config=generation_config
+        )
+
+        response_text = response.text
+        logger.debug(f"Received response from Gemini ({len(response_text)} chars)")
         return response_text
 
     def _parse_json_response(self, response: str) -> Dict[str, Any]:
@@ -164,8 +196,12 @@ class LLMClient:
         try:
             if self.provider == "anthropic":
                 response = self._extract_with_anthropic(validation_prompt)
-            else:
+            elif self.provider == "openai":
                 response = self._extract_with_openai(validation_prompt)
+            elif self.provider == "gemini":
+                response = self._extract_with_gemini(validation_prompt)
+            else:
+                raise ValueError(f"Unsupported provider: {self.provider}")
 
             validated_data = self._parse_json_response(response)
             logger.info("Data validation completed")

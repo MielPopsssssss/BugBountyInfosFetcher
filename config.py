@@ -11,7 +11,8 @@ class Settings(BaseSettings):
     # AI/LLM Configuration
     anthropic_api_key: Optional[str] = None
     openai_api_key: Optional[str] = None
-    ai_provider: str = "anthropic"  # Options: "anthropic", "openai"
+    google_api_key: Optional[str] = None
+    ai_provider: str = "anthropic"  # Options: "anthropic", "openai", "gemini"
     ai_model: str = "claude-3-5-sonnet-20241022"  # Default AI model
 
     # Request Configuration

@@ -4,7 +4,7 @@ An AI-powered tool that automatically extracts comprehensive bug bounty program 
 
 ## Features
 
-- **AI-Powered Extraction**: Uses advanced language models (Claude/GPT-4) to intelligently extract program details
+- **AI-Powered Extraction**: Uses advanced language models (Claude/GPT-4/Gemini) to intelligently extract program details
 - **Multi-Platform Support**: Currently supports HackerOne (more platforms coming soon)
 - **Comprehensive Data**: Extracts scope, out-of-scope items, allowed attacks, rewards, and more
 - **Flexible Output**: Generate Jinja2 templates, JSON, or YAML formats
@@ -31,7 +31,7 @@ The tool extracts the following information from bug bounty programs:
 ### Prerequisites
 
 - Python 3.10 or higher
-- API key for either Anthropic Claude or OpenAI GPT
+- API key for either Anthropic Claude, OpenAI GPT, or Google Gemini
 
 ### Setup
 
@@ -60,12 +60,14 @@ cp .env.example .env
 
 Edit `.env` file:
 ```env
-AI_PROVIDER=anthropic  # or "openai"
+AI_PROVIDER=anthropic  # or "openai" or "gemini"
 ANTHROPIC_API_KEY=your_api_key_here
 # OR
 OPENAI_API_KEY=your_api_key_here
+# OR
+GOOGLE_API_KEY=your_google_api_key_here
 
-AI_MODEL=claude-3-5-sonnet-20241022  # or gpt-4-turbo-preview
+AI_MODEL=claude-3-5-sonnet-20241022  # or gpt-4-turbo-preview or gemini-1.5-pro
 ```
 
 ## Usage
@@ -230,9 +232,10 @@ Configuration is managed through environment variables (`.env` file):
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `AI_PROVIDER` | AI provider (anthropic/openai) | anthropic |
+| `AI_PROVIDER` | AI provider (anthropic/openai/gemini) | anthropic |
 | `ANTHROPIC_API_KEY` | Anthropic API key | - |
 | `OPENAI_API_KEY` | OpenAI API key | - |
+| `GOOGLE_API_KEY` | Google Gemini API key | - |
 | `AI_MODEL` | Model to use | claude-3-5-sonnet-20241022 |
 | `REQUEST_TIMEOUT` | HTTP request timeout (seconds) | 30 |
 | `MAX_RETRIES` | Maximum retry attempts | 3 |
@@ -311,7 +314,7 @@ This tool is designed for legitimate security research and bug bounty hunting. A
 
 ## Acknowledgments
 
-- Built with Anthropic Claude and OpenAI GPT
+- Built with Anthropic Claude, OpenAI GPT, and Google Gemini
 - Powered by Jinja2 templating
 - CLI built with Click and Rich
 

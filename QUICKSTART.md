@@ -37,6 +37,11 @@ ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxx
 # OR for OpenAI
 AI_PROVIDER=openai
 OPENAI_API_KEY=sk-xxxxxxxxxxxxx
+
+# OR for Google Gemini
+AI_PROVIDER=gemini
+GOOGLE_API_KEY=xxxxxxxxxxxxx
+AI_MODEL=gemini-1.5-pro
 ```
 
 ## Step 3: Run Your First Extraction
